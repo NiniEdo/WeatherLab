@@ -25,8 +25,7 @@ java {
         languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
-
-val javaFXModules = listOf("base", "controls", "fxml", "swing", "graphics")
+val javaFXModules = listOf("base", "controls","graphics")
 
 val supportedPlatforms = listOf("linux", "mac", "win") // All required for OOP
 
