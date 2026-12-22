@@ -1,4 +1,4 @@
 package it.unibo.pss.weatherlab.model.generation;
 
-public class TerrainGeneration {
+public interface TerrainGenerator {
 }
