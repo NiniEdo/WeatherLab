@@ -26,7 +26,6 @@ java {
     }
 }
 val javaFXModules = listOf("base", "controls","graphics")
-
 val supportedPlatforms = listOf("linux", "mac", "win") // All required for OOP
 
 dependencies {
@@ -45,6 +44,9 @@ dependencies {
         }
     }
 
+    //2D Vectors
+    implementation("org.joml:joml:1.10.9")
+
     // The BOM (Bill of Materials) synchronizes all the versions of Junit coherently.
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     // The annotations, assertions and other elements we want to have access when compiling our tests.
@@ -57,7 +59,15 @@ tasks.withType<Test> {
     // Enables JUnit 5 Jupiter module
     useJUnitPlatform()
 }
-
+tasks.withType<Checkstyle> {
+    exclude("**/FastNoiseLite.java")
+}
+tasks.withType<Pmd> {
+    exclude("**/FastNoiseLite.java")
+}
+spotbugs {
+    excludeFilter.set(file("config/spotbugs/excludes.xml"))
+}
 val main: String by project
 
 application {

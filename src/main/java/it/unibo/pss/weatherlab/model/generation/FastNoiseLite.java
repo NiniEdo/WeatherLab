@@ -1,4 +1,4 @@
-package it.unibo;// MIT License
+package it.unibo.pss.weatherlab.model.generation;// MIT License
 //
 // Copyright(c) 2023 Jordan Peck (jordan.me2@gmail.com)
 // Copyright(c) 2023 Contributors
