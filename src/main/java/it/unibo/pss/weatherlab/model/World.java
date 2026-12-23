@@ -5,7 +5,10 @@ package it.unibo.pss.weatherlab.model;
  * that it is composed of.
  */
 public final class World {
-
+    /**
+     * Indicates the sea level, the range can go from 0 to 1.
+     */
+    public static final float SEA_LEVEL = 0.35f;
     public static final int DAY_DURATION_IN_TICKS = 24_000;
     public static final int WORLD_WIDTH = 1024;
     public static final int WORLD_HEIGHT = 1024;

@@ -12,10 +12,6 @@ import it.unibo.pss.weatherlab.model.Cell;
 public final class NoiseTerrain implements TerrainGenerator {
 
     /**
-     * Indicates the sea level, the range can go from 0 to 1.
-     */
-    public static final float SEA_LEVEL = 0.35f;
-    /**
      * Smoothens coasts elevation.
      */
     private static final float COAST_SMOOTHING = 0.9f;
@@ -31,7 +27,10 @@ public final class NoiseTerrain implements TerrainGenerator {
     private final FastNoiseLite elevationNoise = new FastNoiseLite();
     private final FastNoiseLite continentalNoise = new FastNoiseLite();
 
-    private NoiseTerrain() {
+    /**
+     * Creates a new NoiseTerrain instance and initializes the noise generator parameters.
+     */
+    public NoiseTerrain() {
         setupNoise();
     }
 
@@ -80,14 +79,14 @@ public final class NoiseTerrain implements TerrainGenerator {
             for (int w = 0; w < World.WORLD_WIDTH; w++) {
                 final float continental = normalize(continentalNoise.GetNoise(h, w));
 
-                if (continental < SEA_LEVEL) {
+                if (continental < World.SEA_LEVEL) {
                     finalMap[h][w] = new Cell(continental, TerrainType.WATERBODY);
                 } else {
                     final float elev = normalize(elevationNoise.GetNoise(h, w));
                     final float redistributedElev = (float) Math.pow(elev, ELEVATION_REDISTRIBUTION);
-                    float inlandFactor = (continental - SEA_LEVEL) / (1f - SEA_LEVEL);
+                    float inlandFactor = (continental - World.SEA_LEVEL) / (1f - World.SEA_LEVEL);
                     inlandFactor = (float) Math.pow(inlandFactor, COAST_SMOOTHING);
-                    final float finalElev = SEA_LEVEL + (redistributedElev * inlandFactor * (1f - SEA_LEVEL));
+                    final float finalElev = World.SEA_LEVEL + (redistributedElev * inlandFactor * (1f - World.SEA_LEVEL));
                     finalMap[h][w] = new Cell(finalElev, TerrainType.LAND);
                 }
             }
