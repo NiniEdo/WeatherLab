@@ -1,0 +1,5 @@
+<FindBugsFilter>
+    <Match>
+        <Class name="it.unibo.pss.weatherlab.model.generation.FastNoiseLite" />
+    </Match>
+</FindBugsFilter>
