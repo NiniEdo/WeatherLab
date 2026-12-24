@@ -1,6 +1,6 @@
 package it.unibo.pss;
 
-import javafx.application.Application;
+import it.unibo.pss.weatherlab.view.MainView;import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.text.Font;
@@ -13,11 +13,17 @@ public final class JavaFXApp extends Application {
 
     @Override
     public void start(final Stage primaryStage) {
-        final Label message = new Label("Hello, JavaFX!");
-        message.setFont(new Font(100));
-        primaryStage.setScene(new Scene(message));
-        primaryStage.setTitle("Hello");
+        final MainView view = new MainView();
+        primaryStage.setScene(new Scene(view, 1024,768));
+        primaryStage.setTitle("WeatherLab");
+        primaryStage.setFullScreen(true);
         primaryStage.show();
+
+//        final Label message = new Label("Hello, JavaFX!");
+//        message.setFont(new Font(100));
+//        primaryStage.setScene(new Scene(message));
+//        primaryStage.setTitle("Hello");
+//        primaryStage.show();
     }
 
     /**
