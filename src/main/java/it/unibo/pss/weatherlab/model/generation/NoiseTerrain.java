@@ -66,12 +66,11 @@ public final class NoiseTerrain implements TerrainGenerator {
      * between coastal and inland areas.
      *
      * @param world the world that will be populated with the map
-     * @param seed  the seed of the random generation
      */
     @Override
-    public void generate(final World world, final int seed) {
-        continentalNoise.SetSeed(seed);
-        elevationNoise.SetSeed(seed + 1);
+    public void generate(final World world) {
+        continentalNoise.SetSeed(world.getWorldSeed());
+        elevationNoise.SetSeed(world.getWorldSeed() + 1);
 
         final Cell[][] finalMap = new Cell[World.WORLD_HEIGHT][World.WORLD_WIDTH];
 

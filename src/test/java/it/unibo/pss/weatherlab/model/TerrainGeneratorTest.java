@@ -18,7 +18,7 @@ class TerrainGeneratorTest {
 
     private TerrainGenerator generator;
     private World world;
-    private final long seed = ThreadLocalRandom.current().nextLong();
+    private final int seed = ThreadLocalRandom.current().nextInt();
 
     @BeforeEach
     void setUp() {
@@ -28,7 +28,7 @@ class TerrainGeneratorTest {
 
     @Test
     void testGeneratedMapHasCorrectDimensions() {
-        generator.generate(world, GENERATION_PARAMETER);
+        generator.generate(world);
 
         final Cell[][] map = world.getWorldMatrix();
 
@@ -39,7 +39,7 @@ class TerrainGeneratorTest {
 
     @Test
     void testAllCellsAreInitialized() {
-        generator.generate(world, GENERATION_PARAMETER);
+        generator.generate(world);
 
         final Cell[][] map = world.getWorldMatrix();
 
@@ -53,7 +53,7 @@ class TerrainGeneratorTest {
 
     @Test
     void testAllCellsHaveValidTerrainType() {
-        generator.generate(world, GENERATION_PARAMETER);
+        generator.generate(world);
 
         final Cell[][] map = world.getWorldMatrix();
 
@@ -70,7 +70,7 @@ class TerrainGeneratorTest {
 
     @Test
     void testLandCellsHaveAltitudeAtOrAboveSeaLevel() {
-        generator.generate(world, GENERATION_PARAMETER);
+        generator.generate(world);
 
         final Cell[][] map = world.getWorldMatrix();
 
@@ -89,8 +89,8 @@ class TerrainGeneratorTest {
         final World firstWorld = new World(seed);
         final World secondWorld = new World(seed);
 
-        generator.generate(firstWorld, GENERATION_PARAMETER);
-        generator.generate(secondWorld, GENERATION_PARAMETER);
+        generator.generate(firstWorld);
+        generator.generate(secondWorld);
 
         final Cell[][] firstMap = firstWorld.getWorldMatrix();
         final Cell[][] secondMap = secondWorld.getWorldMatrix();

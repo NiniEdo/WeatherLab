@@ -11,7 +11,6 @@ public interface TerrainGenerator {
      * Generates terrain in the specified world using the given seed.
      *
      * @param world the world to generate terrain in
-     * @param seed  the seed used for terrain generation
      */
-    void generate(World world, int seed);
+    void generate(World world);
 }

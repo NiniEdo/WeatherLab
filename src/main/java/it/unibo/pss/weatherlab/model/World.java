@@ -14,14 +14,14 @@ public final class World {
     public static final int WORLD_HEIGHT = 1024;
     private Cell[][] wordMatrix = new Cell[WORLD_HEIGHT][WORLD_WIDTH];
     private int time;
-    private final long worldSeed;
+    private final int worldSeed;
 
     /**
      * Creates a new world with the specified seed.
      *
      * @param worldSeed the seed used to initialize the world
      */
-    public World(final long worldSeed) {
+    public World(final int worldSeed) {
         this.worldSeed = worldSeed;
     }
 
@@ -76,7 +76,7 @@ public final class World {
     /**
      * @return the world's seed
      */
-    public long getWorldSeed() {
+    public int getWorldSeed() {
         return worldSeed;
     }
 }
