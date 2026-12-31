@@ -167,7 +167,7 @@ public final class Cell {
             throw new IllegalArgumentException("Humidity exceeded " + MAX_PERCENTAGE + "%");
         }
         if (humidity < MIN_PERCENTAGE) {
-            throw new IllegalArgumentException("Humidity exceeded " + MIN_PERCENTAGE + "%");
+            throw new IllegalArgumentException("Humidity lower than " + MIN_PERCENTAGE + "%");
         }
         this.humidity = humidity;
     }
@@ -191,7 +191,7 @@ public final class Cell {
             throw new IllegalArgumentException("LightLevel exceeded " + MAX_PERCENTAGE + "%");
         }
         if (lightLevel < MIN_PERCENTAGE) {
-            throw new IllegalArgumentException("LightLevel exceeded " + MIN_PERCENTAGE + "%");
+            throw new IllegalArgumentException("LightLevel lower than " + MIN_PERCENTAGE + "%");
         }
         this.lightLevel = lightLevel;
     }
@@ -215,7 +215,7 @@ public final class Cell {
             throw new IllegalArgumentException("Cloud exceeded " + MAX_PERCENTAGE + "%");
         }
         if (cloud < MIN_PERCENTAGE) {
-            throw new IllegalArgumentException("Cloud exceeded " + MIN_PERCENTAGE + "%");
+            throw new IllegalArgumentException("Cloud lower than " + MIN_PERCENTAGE + "%");
         }
         this.cloud = cloud;
     }
