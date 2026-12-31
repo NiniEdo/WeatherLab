@@ -23,7 +23,7 @@ import javafx.scene.paint.Color;
  * arrangement for every component (map view, navbar setting).
  */
 public class MainView extends BorderPane {
-    private static final int PIXEL_SIZE = 3; // alza per pixel più grossi
+    private static final int PIXEL_SIZE = 3;
 
     private static final Color DEEP_WATER = Color.web("#002f6c");
     private static final Color SHALLOW_WATER = Color.web("#0066aa");

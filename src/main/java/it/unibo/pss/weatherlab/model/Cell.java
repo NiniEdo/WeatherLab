@@ -12,6 +12,15 @@ import org.joml.Vector2d;
  * It also stores the terrain type associated with the cell.
  */
 public final class Cell {
+    public static final int MAX_PRESSURE_HPA = 1060;
+    public static final int MIN_PRESSURE_HPA = 950;
+    public static final int MAX_TEMPERATURE_CELSIUS = 90;
+    public static final int MIN_TEMPERATURE_CELSIUS = -20;
+    public static final int MAX_PERCENTAGE = 100;
+    public static final int MIN_PERCENTAGE = 0;
+    public static final float MAX_ALTITUDE = 1;
+    public static final float MIN_ALTITUDE = 0;
+
     private float altitude;
     private float temperature;
     private float pressure;
@@ -26,14 +35,14 @@ public final class Cell {
      * Creates a cell with the specified geographical and meteorological
      * properties.
      *
-     * @param altitude the cell's altitude
+     * @param altitude    the cell's altitude
      * @param temperature the air temperature
-     * @param pressure the atmospheric pressure
-     * @param humidity the relative humidity
-     * @param lightLevel the light intensity
-     * @param cloud the cloud coverage
-     * @param wind the wind vector
-     * @param isRaining whether it is raining
+     * @param pressure    the atmospheric pressure
+     * @param humidity    the relative humidity
+     * @param lightLevel  the light intensity
+     * @param cloud       the cloud coverage
+     * @param wind        the wind vector
+     * @param isRaining   whether it is raining
      * @param terrainType the type of terrain
      */
     public Cell(final float altitude, final float temperature, final float pressure,
@@ -53,11 +62,11 @@ public final class Cell {
     /**
      * Creates a cell with only its geographical properties initialized.
      *
-     * @param altitude the cell's altitude
+     * @param altitude    the cell's altitude
      * @param terrainType the type of terrain
      */
     public Cell(final float altitude, final TerrainType terrainType) {
-        this.altitude = altitude;
+        setAltitude(altitude);
         this.terrainType = terrainType;
     }
 
@@ -76,6 +85,14 @@ public final class Cell {
      * @param altitude the new altitude
      */
     public void setAltitude(final float altitude) {
+        if (altitude > MAX_ALTITUDE) {
+            throw new IllegalArgumentException("Altitude exceeded max value, altitude: "
+                    + altitude + " max altitude: " + MAX_ALTITUDE);
+        }
+        if (temperature < MIN_ALTITUDE) {
+            throw new IllegalArgumentException("Altitude lower than min value, altitude: "
+                    + altitude + " min altitude: " + MIN_ALTITUDE);
+        }
         this.altitude = altitude;
     }
 
@@ -94,6 +111,14 @@ public final class Cell {
      * @param temperature the new temperature
      */
     public void setTemperature(final float temperature) {
+        if (temperature > MAX_TEMPERATURE_CELSIUS) {
+            throw new IllegalArgumentException("Temperature exceeded max value, temperature: "
+                    + temperature + " max temperature: " + MAX_TEMPERATURE_CELSIUS);
+        }
+        if (temperature < MIN_TEMPERATURE_CELSIUS) {
+            throw new IllegalArgumentException("Temperature lower than min value, temperature: "
+                    + temperature + " min temperature: " + MIN_TEMPERATURE_CELSIUS);
+        }
         this.temperature = temperature;
     }
 
@@ -112,6 +137,14 @@ public final class Cell {
      * @param pressure the new atmospheric pressure
      */
     public void setPressure(final float pressure) {
+        if (pressure > MAX_PRESSURE_HPA) {
+            throw new IllegalArgumentException("Pressure exceeded max value, pressure: "
+                    + pressure + " max pressure: " + MAX_PRESSURE_HPA);
+        }
+        if (pressure < MIN_PRESSURE_HPA) {
+            throw new IllegalArgumentException("Pressure lower than min value, pressure: "
+                    + pressure + " min pressure: " + MIN_PRESSURE_HPA);
+        }
         this.pressure = pressure;
     }
 
@@ -130,6 +163,12 @@ public final class Cell {
      * @param humidity the new relative humidity
      */
     public void setHumidity(final float humidity) {
+        if (humidity > MAX_PERCENTAGE) {
+            throw new IllegalArgumentException("Humidity exceeded " + MAX_PERCENTAGE + "%");
+        }
+        if (humidity < MIN_PERCENTAGE) {
+            throw new IllegalArgumentException("Humidity lower than " + MIN_PERCENTAGE + "%");
+        }
         this.humidity = humidity;
     }
 
@@ -148,6 +187,12 @@ public final class Cell {
      * @param lightLevel the new light level
      */
     public void setLightLevel(final float lightLevel) {
+        if (lightLevel > MAX_PERCENTAGE) {
+            throw new IllegalArgumentException("LightLevel exceeded " + MAX_PERCENTAGE + "%");
+        }
+        if (lightLevel < MIN_PERCENTAGE) {
+            throw new IllegalArgumentException("LightLevel lower than " + MIN_PERCENTAGE + "%");
+        }
         this.lightLevel = lightLevel;
     }
 
@@ -166,6 +211,12 @@ public final class Cell {
      * @param cloud the new cloud coverage
      */
     public void setCloud(final float cloud) {
+        if (cloud > MAX_PERCENTAGE) {
+            throw new IllegalArgumentException("Cloud exceeded " + MAX_PERCENTAGE + "%");
+        }
+        if (cloud < MIN_PERCENTAGE) {
+            throw new IllegalArgumentException("Cloud lower than " + MIN_PERCENTAGE + "%");
+        }
         this.cloud = cloud;
     }
 
